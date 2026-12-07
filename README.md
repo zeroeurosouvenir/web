@@ -1,12 +1,8 @@
 # 0 Euro Souvenir – Web
 
-Versione web leggera: login con codice via email e lettura della propria collezione.
+Versione web dell'app **0 Euro Souvenir**, pubblicata su https://app.zeroeurosouvenir.eu.
 
-## Avvio
-1. `cp .env.example .env` e inserisci `VITE_SUPABASE_ANON_KEY` (solo chiave pubblica).
-2. `npm install`
-3. `npm run dev`
-
-## Note
-- Usa le stesse tabelle e policy RLS dell'app iOS.
-- Mappa e scanner non sono ancora inclusi.
+Il codice è quello dell'app (Expo / React Native), compilato per il browser con
+`npx expo export --platform web`. Questo repository contiene solo la build
+(`site.zip`) e il flusso che la pubblica su GitHub Pages
+(`.github/workflows/deploy.yml`).
