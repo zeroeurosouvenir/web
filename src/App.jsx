@@ -5,7 +5,7 @@ import "./style.css";
 const SELECT =
   "id, created_at, numero_seriale, data_acquisto, prezzo_pagato, note, foto_verificata, anniversario_10, foto_fronte_uri, foto_retro_uri," +
   "emissioni(soggetto, anno, codice, colore, foto_url, foto_retro_url, foto_approvata, issuer_country)," +
-  "luogo:punti_vendita!collezione_luogo_acquisto_id(nome, citta, paese)";
+  "luogo:punti_vendita!collezione_luogo_acquisto_id_fkey(nome, citta, paese)";
 
 const eur = (n) =>
   new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(n);
