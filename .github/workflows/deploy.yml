@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Il sito è la versione web dell'app (repository privato spruzza95/banconote0euro,
+# branch feature/web), compilata con `npx expo export --platform web` e caricata
+# qui come site.zip. Questo flusso la scompatta e la pubblica.
 on:
   push:
     branches: [main]
@@ -19,19 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      - name: Scompatta la build web
+        run: |
+          mkdir _site
+          unzip -q site.zip -d _site
+          # GitHub Pages non conosce le rotte dell'app: le pagine non trovate caricano l'app
+          cp _site/index.html _site/404.html
+          echo "app.zeroeurosouvenir.eu" > _site/CNAME
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
-
+          path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest
